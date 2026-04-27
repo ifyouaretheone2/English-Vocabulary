@@ -84,7 +84,6 @@ function buildQuestion(wordItem, bank, mode = "en_to_zh") {
       word: wordItem.word,
       mode: "en_to_zh",
       options,
-      correctAnswer: wordItem.meaning,
     };
   } else if (mode === "zh_to_en") {
     const wrongChoices = buildDistractors(wordItem, bank).map((item) => item.word);
@@ -94,7 +93,6 @@ function buildQuestion(wordItem, bank, mode = "en_to_zh") {
       meaning: wordItem.meaning,
       mode: "zh_to_en",
       options,
-      correctAnswer: wordItem.word,
     };
   } else if (mode === "spelling") {
     const word = wordItem.word;
@@ -123,7 +121,6 @@ function buildQuestion(wordItem, bank, mode = "en_to_zh") {
       mode: "spelling",
       display: displayLetters.join(""),
       blanks: Array.from(blankIndices),
-      correctAnswer: wordItem.word,
     };
   }
   
