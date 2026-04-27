@@ -70,11 +70,6 @@ async function startQuiz() {
     }
 
     questions.value = data.questions || [];
-    questions.value.forEach((q) => {
-      if (quizMode.value === "spelling") {
-        userAnswers.value[q.id] = q.display;
-      }
-    });
     status.value = "quiz";
   } catch (error) {
     errorMessage.value = error.message || "服务不可用，请检查后端是否启动";
